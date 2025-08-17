@@ -1,0 +1,90 @@
+#1. Створити функції графічних примітивів для малювання прямокутників, переміщення з точки в точку;
+from turtle import *
+from random import randint
+ht()
+
+def create_t(x, y, sh, col):
+    t = Turtle()
+    t.shape(sh)
+    t.color(col)
+    move_t(t, x, y)
+    t.speed(0)
+    return t
+    
+def move_t(t, x, y):
+    t.pu()
+    t.goto(x, y)
+    t.pd()
+    
+def draw_rect(t, a, b):
+    for _ in range(2):
+        t.fd(a)
+        t.lt(90)
+        t.fd(b)
+        t.lt(90)
+#2. створити функції-конструктори об’єктів: пера, текстової позначки, кнопки, індикатора;
+def create_pen():
+    t = create_t(0, 0, "turtle", "green")
+    def on_drag(x, y):
+        if abs(x) < max_x and abs(y) < max_y:
+            t.goto(x, y)
+    
+    t.ondrag(on_drag)
+    def width_lower():
+        if t.width() > 0:
+            t.width(t.width() - 1)
+    def width_inc():
+        t.width(t.width() + 1)
+    
+    t.width_lower = width_lower
+    t.width_inc = width_inc
+    return t
+   
+def create_label(x, y, col, txt):
+    t = create_t(x, y, "turtle", col)
+    t.ht()
+    def write_t(txt):
+        t.clear()
+        t.write(txt, font=("Arial", 16))
+    t.write_t = write_t
+    t.write_t(txt)
+    return t
+def create_btn(x, y, sh, col, func):
+    t = create_t(x, y, sh, col)
+    t.my_color = col
+    def on_click(x, y):
+        t.color("black", t.my_color)
+        func()
+        t.color(t.my_color)
+    t.onclick(on_click)
+    return t
+def create_col_btn(x, y, col):
+    t = create_t(x, y, "circle", col)
+    t.my_color = col
+    def new_color(x, y):
+        t.color("black", t.my_color)
+        pen.color(t.my_color)
+        t.color(t.my_color)
+    t.onclick(new_color)
+    return t
+#3. намалювати зони редактора, створити та розташувати потрібні об’єкти кнопок, індикаторів, позначок;
+max_x, max_y = 170, 120
+t = create_t(-1*max_x, -1*max_y, "turtle", "black")
+t.ht()
+t.width(7)
+draw_rect(t, 2*max_x, 2*max_y)
+move_t(t, -1*max_x, max_y)
+t.color("black", "violet")
+t.begin_fill()
+draw_rect(t, 2*max_x, 60)
+t.end_fll()
+pen = create_pen()
+label_clear = create_label(-164, 145, "white", "Очистити")
+btn_clear = create_btn(-100, 152, "square", pen.clear)
+
+    
+    
+
+#4. створити функції-обробники подій;
+#5. підписатись на події;
+#6. протестувати проєкт.
